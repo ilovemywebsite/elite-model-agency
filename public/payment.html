@@ -1,135 +1,77 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitcoin Payment | Elite Model Agency</title>
-<link rel="stylesheet" href="/style.css">
-<script src="/i18n.js" defer></script>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment | Elite Model Agency</title><link rel="stylesheet" href="/style.css"><script src="/i18n.js" defer></script>
 <style>
 .payment-card{background:#111;border:1px solid #b89a54;border-radius:14px;padding:20px;margin:22px 0}
 .provider-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .provider-link{display:block;text-align:center;padding:15px;border:1px solid #b89a54;border-radius:10px;color:#e7d29a;text-decoration:none;background:#171717}
-.provider-link strong{display:block;margin-bottom:6px}
-.muted{opacity:.82;font-size:.92rem;line-height:1.6}
+.provider-link strong{display:block;margin-bottom:6px}.muted{opacity:.82;font-size:.92rem;line-height:1.6}
 .address-box{overflow-wrap:anywhere;word-break:break-word;background:#080808;padding:12px;border-radius:8px}
-.amount-line{font-size:1.15rem}
-.notice{font-size:.9rem;line-height:1.65}
-.btn{cursor:pointer}
-</style>
-</head>
-<body>
-<header>
-  <a class="brand" href="/">ELITE <small>MODEL AGENCY</small></a>
-  <nav>
-    <a href="/" data-i18n="navHome">ホーム</a>
-    <label><span class="sr-only" data-i18n="language">言語</span><select class="language-select" aria-label="Select language"></select></label>
-  </nav>
-</header>
-
+.notice{font-size:.9rem;line-height:1.65}.btn{cursor:pointer}
+</style></head><body>
+<header><a class="brand" href="/">ELITE <small>MODEL AGENCY</small></a><nav><a href="/" data-i18n="navHome">ホーム</a><label><span class="sr-only" data-i18n="language">言語</span><select class="language-select" aria-label="Select language"></select></label></nav></header>
 <main class="form">
-  <p data-i18n="paymentEyebrow">会員費のお支払い</p>
-  <h1>¥5,000</h1>
-  <p data-i18n="paymentIntro">一回限りのお支払い · 現在のBTC/JPYレートによるビットコイン概算額：</p>
-  <h2 id="btc" aria-live="polite">読み込み中…</h2>
-  <p id="rate" class="muted"></p>
-
-  <section class="payment-card wallet">
-    <h2>1. Bitcoin受取先 / Bitcoin payment address</h2>
-    <p class="muted">以下のアドレスに、表示されたBTC相当額をお送りください。送金前にネットワークがBitcoin (BTC)であることをご確認ください。</p>
-    <p id="wallet-address" class="address-box">bc1qh6uc3eultcjdy9842v7ghhv7tfktfwt6jm6mlj</p>
-    <button type="button" class="btn" id="copy-address" data-i18n="copyAddress">アドレスをコピー</button>
-    <p id="copy-message" role="status" class="muted"></p>
-  </section>
-
-  <section class="payment-card">
-    <h2>2. カードでBitcoinを購入 / Buy Bitcoin with a card</h2>
-    <p class="muted">下記の公式サービスでBTCを購入できます。購入画面で「外部ウォレットに送金」またはウォレットアドレス入力を選び、上記の受取アドレスを貼り付けてください。購入前に金額・手数料・送金先を必ず確認してください。</p>
-    <div class="provider-grid">
-      <a class="provider-link" href="https://www.moonpay.com/buy/btc" target="_blank" rel="noopener noreferrer">
-        <strong>MoonPay</strong><span>カード・Apple Pay等</span>
-      </a>
-      <a class="provider-link" href="https://rampnetwork.com/buy-crypto/bitcoin" target="_blank" rel="noopener noreferrer">
-        <strong>Ramp Network</strong><span>カード・Apple Pay等</span>
-      </a>
-      <a class="provider-link" href="https://transak.com/buy/btc" target="_blank" rel="noopener noreferrer">
-        <strong>Transak</strong><span>カード・Apple Pay等</span>
-      </a>
-      <a class="provider-link" href="https://trustwallet.com/buy-crypto/bitcoin" target="_blank" rel="noopener noreferrer">
-        <strong>Trust Wallet</strong><span>アプリ内の購入プロバイダー</span>
-      </a>
-    </div>
-    <p class="notice muted">利用できる決済方法、本人確認、手数料、購入上限、対応地域は各サービスによって異なります。すべてのサービスでカード購入や外部アドレスへの直接送金が利用できるとは限りません。各社の公式画面で確認してください。</p>
-  </section>
-
-  <section class="payment-card">
-    <h2>3. 送金後に取引IDを提出 / Submit your transaction ID</h2>
-    <p class="muted">Bitcoin送金がネットワークに送信された後、64文字のトランザクションID (TXID) を入力してください。</p>
-    <form id="tx-form">
-      <label>
-        <span data-i18n="txidLabel">トランザクションID（64文字）</span>
-        <input name="txid" minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" autocomplete="off" required>
-      </label>
-      <button class="btn" type="submit" data-i18n="submitTx">確認のため送信</button>
-      <p id="tx-message" role="status"></p>
-    </form>
-  </section>
-
-  <p class="notice" data-i18n="verificationNotice">トランザクションIDを送信しただけでは会員資格は有効になりません。運営がBitcoinネットワーク上で取引を確認する必要があります。Bitcoin送金は原則として取り消せません。</p>
-  <p class="notice muted">重要：表示されるBTC額は概算です。購入サービスの手数料やネットワーク手数料により、実際の受取額は異なる場合があります。会員資格は、運営が受取額と取引を確認した後にのみ有効になります。</p>
+<p data-i18n="paymentEyebrow">会員費のお支払い</p><h1>¥5,000</h1>
+<p>一回限りのお支払い · 現在のBTC/JPYレートによるビットコイン概算額：</p>
+<h2 id="btc" aria-live="polite">読み込み中…</h2><p id="rate" class="muted"></p>
+<section class="payment-card"><h2>1. Bitcoin受取先 / Bitcoin payment address</h2>
+<p class="muted">送金前にネットワークがBitcoin (BTC)であることをご確認ください。</p>
+<p id="wallet-address" class="address-box">bc1qh6uc3eultcjdy9842v7ghhv7tfktfwt6jm6mlj</p>
+<button type="button" class="btn" id="copy-address" data-i18n="copyAddress">アドレスをコピー</button><p id="copy-message" role="status" class="muted"></p></section>
+<section class="payment-card"><h2>2. カードでBitcoinを購入 / Buy Bitcoin with a card</h2>
+<p class="muted">各サービスで外部ウォレットへの送金に対応していることを確認し、上記アドレスを入力してください。</p>
+<div class="provider-grid">
+<a class="provider-link" href="https://www.moonpay.com/buy/btc" target="_blank" rel="noopener noreferrer"><strong>MoonPay</strong><span>公式購入ページ</span></a>
+<a class="provider-link" href="https://rampnetwork.com/buy-crypto/bitcoin" target="_blank" rel="noopener noreferrer"><strong>Ramp Network</strong><span>公式購入ページ</span></a>
+<a class="provider-link" href="https://transak.com/buy/btc" target="_blank" rel="noopener noreferrer"><strong>Transak</strong><span>公式購入ページ</span></a>
+<a class="provider-link" href="https://trustwallet.com/buy-crypto/bitcoin" target="_blank" rel="noopener noreferrer"><strong>Trust Wallet</strong><span>アプリ内購入プロバイダー</span></a>
+</div><p class="notice muted">決済方法、本人確認、手数料、購入上限、対応地域は各サービスによって異なります。送金先と受取額を必ず確認してください。</p></section>
+<section class="payment-card"><h2>3. Apple Gift Card (physical card) / 物理カード</h2>
+<p class="muted">物理カードの写真と購入レシートを提出してください。カードの引き換えコード、PIN、セキュリティコードは写真に写らないよう必ず覆ってください。コードをフォームに入力しないでください。</p>
+<form id="gift-form" enctype="multipart/form-data">
+<label>Registration ID<input name="id" id="gift-id" readonly required></label>
+<label>Physical gift card photo / ギフトカード写真<input type="file" name="cardPhoto" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Purchase receipt photo / 購入レシート<input type="file" name="receiptPhoto" accept="image/jpeg,image/png,image/webp" required></label>
+<p class="notice muted">JPG、PNG、WEBP。各ファイル最大5MB。提出内容は管理者が確認します。提出だけでは会員資格は有効になりません。</p>
+<button class="btn" type="submit">Submit gift card for review / 審査に提出</button><p id="gift-message" role="status"></p>
+</form></section>
+<section class="payment-card"><h2>4. Bitcoin transaction ID / 取引ID</h2>
+<form id="tx-form"><label>TXID (64 hexadecimal characters)<input name="txid" minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" autocomplete="off" required></label>
+<button class="btn" type="submit" data-i18n="submitTx">確認のため送信</button><p id="tx-message" role="status"></p></form></section>
+<p class="notice" data-i18n="verificationNotice">取引IDを送信しただけでは会員資格は有効になりません。運営による確認が必要です。</p>
+<p class="notice muted">審査完了後、登録時のメールアドレスに結果を送信します。3〜5分は目安であり、混雑状況により時間がかかる場合があります。メール送信には管理者側のSMTP設定が必要です。</p>
 </main>
-
 <script>
-const registrationId = new URLSearchParams(location.search).get('id');
-const btcDisplay = document.getElementById('btc');
-const rateDisplay = document.getElementById('rate');
-const address = document.getElementById('wallet-address');
-const txForm = document.getElementById('tx-form');
-const txMessage = document.getElementById('tx-message');
-const copyMessage = document.getElementById('copy-message');
-
-document.getElementById('copy-address').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(address.textContent.trim());
-    copyMessage.textContent = 'アドレスをコピーしました / Address copied.';
-  } catch (_) {
-    copyMessage.textContent = 'アドレスを手動でコピーしてください / Please copy the address manually.';
-  }
+const registrationId=new URLSearchParams(location.search).get('id');
+const btcDisplay=document.getElementById('btc'),rateDisplay=document.getElementById('rate');
+const address=document.getElementById('wallet-address');
+const txForm=document.getElementById('tx-form'),giftForm=document.getElementById('gift-form');
+document.getElementById('gift-id').value=registrationId||'';
+async function refreshRate(){
+ try{const response=await fetch('/api/rate',{cache:'no-store'}),data=await response.json();
+ if(!response.ok)throw new Error(data.error||'Rate unavailable');
+ btcDisplay.textContent=data.btc+' BTC';
+ rateDisplay.textContent='BTC/JPY: ¥'+Math.round(data.jpyPerBtc).toLocaleString()+' · Updated: '+new Date(data.updatedAt).toLocaleString()+' · Estimate only';
+ }catch(error){btcDisplay.textContent='レートを取得できません / Rate unavailable';rateDisplay.textContent=error.message;}
+}
+refreshRate();setInterval(refreshRate,60000);
+document.getElementById('copy-address').addEventListener('click',async()=>{
+ const message=document.getElementById('copy-message');
+ try{await navigator.clipboard.writeText(address.textContent.trim());message.textContent='Address copied / アドレスをコピーしました。';}
+ catch(_){message.textContent='Please copy the address manually.';}
 });
-
-fetch('/api/rate')
-  .then(async response => {
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Rate unavailable');
-    btcDisplay.textContent = data.btc + ' BTC';
-    rateDisplay.textContent = 'BTC/JPY: ¥' + Math.round(data.jpyPerBtc).toLocaleString()
-      + ' · ' + new Date(data.updatedAt).toLocaleString()
-      + ' · 概算額 / Estimate only';
-  })
-  .catch(error => {
-    btcDisplay.textContent = 'レートを取得できません / Rate unavailable';
-    rateDisplay.textContent = error.message;
-  });
-
-txForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  txMessage.textContent = '';
-  if (!registrationId) {
-    txMessage.textContent = '登録情報が見つかりません。登録ページからやり直してください。 / Registration reference missing. Please return to registration.';
-    return;
-  }
-  try {
-    const response = await fetch('/api/tx', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({id: registrationId, txid: txForm.elements.txid.value.trim()})
-    });
-    const data = await response.json();
-    txMessage.textContent = data.message || data.error || 'Submitted for review.';
-  } catch (_) {
-    txMessage.textContent = '接続エラーです。もう一度お試しください。 / Connection error. Please try again.';
-  }
+txForm.addEventListener('submit',async e=>{
+ e.preventDefault();const out=document.getElementById('tx-message');out.textContent='';
+ if(!registrationId){out.textContent='Registration reference missing. Please register first.';return;}
+ try{const response=await fetch('/api/tx',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:registrationId,txid:txForm.elements.txid.value.trim()})});
+ const data=await response.json();out.textContent=data.message||data.error||'Submitted.';
+ }catch(_){out.textContent='Connection error. Please try again.';}
 });
-</script>
-</body>
-</html>
+giftForm.addEventListener('submit',async e=>{
+ e.preventDefault();const out=document.getElementById('gift-message');out.textContent='';
+ if(!registrationId){out.textContent='Registration reference missing. Please register first.';return;}
+ try{const response=await fetch('/api/gift-card',{method:'POST',body:new FormData(giftForm)});
+ const data=await response.json();out.textContent=data.message||data.error||'Submitted.';
+ }catch(_){out.textContent='Connection error. Please try again.';}
+});
+</script></body></html>
