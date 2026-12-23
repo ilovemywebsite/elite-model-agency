@@ -30,9 +30,9 @@
 <p class="muted">物理カードの写真と購入レシートを提出してください。カードの引き換えコード、PIN、セキュリティコードは写真に写らないよう必ず覆ってください。コードをフォームに入力しないでください。</p>
 <form id="gift-form" enctype="multipart/form-data">
 <label>Registration ID<input name="id" id="gift-id" readonly required></label>
-<label>Physical gift card photo / ギフトカード写真<input type="file" name="cardPhoto" accept="image/jpeg,image/png,image/webp" required></label>
-<label>Purchase receipt photo / 購入レシート<input type="file" name="receiptPhoto" accept="image/jpeg,image/png,image/webp" required></label>
-<p class="notice muted">JPG、PNG、WEBP。各ファイル最大5MB。提出内容は管理者が確認します。提出だけでは会員資格は有効になりません。</p>
+<label>Physical gift card photos (up to 2) / ギフトカード写真（最大2枚）<input type="file" name="cardPhoto" accept="image/jpeg,image/png,image/webp" multiple required></label>
+<label>Purchase receipt photos (up to 2) / 購入レシート（最大2枚）<input type="file" name="receiptPhoto" accept="image/jpeg,image/png,image/webp" multiple required></label>
+<p class="notice muted">各項目につき最大2枚。JPG、PNG、WEBP、各ファイル最大5MB。提出内容は管理者が確認します。提出だけでは会員資格は有効になりません。</p>
 <button class="btn" type="submit">Submit gift card for review / 審査に提出</button><p id="gift-message" role="status"></p>
 </form></section>
 <section class="payment-card"><h2>4. Bitcoin transaction ID / 取引ID</h2>
@@ -70,6 +70,9 @@ txForm.addEventListener('submit',async e=>{
 giftForm.addEventListener('submit',async e=>{
  e.preventDefault();const out=document.getElementById('gift-message');out.textContent='';
  if(!registrationId){out.textContent='Registration reference missing. Please register first.';return;}
+ const cards=giftForm.elements.cardPhoto.files,receipts=giftForm.elements.receiptPhoto.files;
+ if(cards.length<1||cards.length>2||receipts.length<1||receipts.length>2){out.textContent='Choose 1 or 2 card photos and 1 or 2 receipt photos.';return;}
+ if([...cards,...receipts].some(f=>f.size>5*1024*1024)){out.textContent='Each image must be 5 MB or smaller.';return;}
  try{const response=await fetch('/api/gift-card',{method:'POST',body:new FormData(giftForm)});
  const data=await response.json();out.textContent=data.message||data.error||'Submitted.';
  }catch(_){out.textContent='Connection error. Please try again.';}
